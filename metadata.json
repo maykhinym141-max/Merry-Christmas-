@@ -1,0 +1,6 @@
+{
+  "name": "Merry Christmas, My Love",
+  "description": "A cozy, interactive Christmas gift page with falling snow, a spinning vinyl song player, polaroid memories, a love letter, and redeemable gift coupons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

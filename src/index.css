@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #0e241b;
+  --bg-deep: #091711;
+  --bg-card: #163327;
+  --burgundy: #7a1c28;
+  --burgundy-light: #9e2a39;
+  --burgundy-deep: #5e131d;
+  --gold: #e6c173;
+  --gold-soft: #f0d79c;
+  --cream: #fdf6e9;
+  --ink-warm: #2f2318;
+  --text-muted: #d8ccb8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-deep);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #1b4332 0%, #0e241b 55%, #091711 100%);
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Twinkling fairy lights */
+@keyframes fairy-twinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.fairy-bulb {
+  width: 10px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px 3px rgba(230, 193, 115, 0.78);
+  animation: fairy-twinkle 2.1s infinite alternate ease-in-out;
+}
+
+.fairy-bulb:nth-child(2n) {
+  background: #f26c6c;
+  box-shadow: 0 0 12px 3px rgba(242, 108, 108, 0.72);
+  animation-delay: 0.7s;
+}
+
+.fairy-bulb:nth-child(3n) {
+  background: #ffe9b5;
+  box-shadow: 0 0 12px 3px rgba(255, 233, 181, 0.75);
+  animation-delay: 1.3s;
+}
+
+/* Snowman gentle animations */
+@keyframes snowman-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes snowman-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+.snowman-bob {
+  animation: snowman-bob 3.2s ease-in-out infinite;
+}
+
+.snowman-wave-arm {
+  transform-origin: 108px 104px;
+  animation: snowman-wave 2.3s ease-in-out infinite;
+}
+
+/* Vinyl spin */
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinyl-spin 4.5s linear infinite;
+}
+
+.vinyl-disc {
+  background:
+    radial-gradient(circle at center, #0e241b 0 4px, var(--gold) 5px 17px, var(--burgundy) 18px 34px, #121212 35px 100%),
+    repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px);
+}
+
+/* Letter reveal */
+@keyframes letter-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-reveal {
+  animation: letter-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fairy-bulb,
+  .snowman-bob,
+  .snowman-wave-arm,
+  .vinyl-spin,
+  .letter-reveal {
+    animation: none !important;
+  }
+}
+
+/* Custom audio range styling */
+input[type='range'].gold-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(253, 246, 233, 0.16);
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].gold-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--gold);
+  border: 2px solid #0e241b;
+  cursor: pointer;
+}
+
+input[type='range'].gold-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--gold);
+  border: 2px solid #0e241b;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars inside personalization drawer */
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(230, 193, 115, 0.28);
+  border-radius: 9999px;
+}
